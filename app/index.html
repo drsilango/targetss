@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TargetSS - MCh GI Surgery prep</title>
+<meta name="claude:search" content="Installable student app for NEET SS MCh GI surgery preparation. Students practise topic-wise MCQs with explanations, take timed drills and sectioned grand tests, read notes and upgrade to a paid plan. Mobile-first teal design with bottom tabs.">
+<meta name="description" content="TargetSS: NEET SS preparation for MCh GI surgery - question bank with IDR explanations, timed drills, grand tests and high-yield notes.">
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TargetSS">
+<meta property="og:title" content="TargetSS - MCh GI Surgery prep">
+<meta property="og:description" content="Question bank, drills, grand tests and notes for NEET SS GI surgery.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="app.css">
+<script>
+  // Catch the install prompt as early as possible
+  window.__installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__installEvt = e; document.dispatchEvent(new Event('tss-installable')); });
+</script>
+</head>
+<body>
+<div id="app"><div class="splash"><div class="splash-mark"></div><div>TargetSS</div></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
