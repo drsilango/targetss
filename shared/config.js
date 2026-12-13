@@ -10,8 +10,8 @@ export const CONFIG = {
   SUPABASE_URL: 'https://iogbqkjursqsitzgpepk.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_icIqdBm6UdjKVIU-RMzYeg_oq38usYU',   // publishable key (safe to publish)
 
-  // Where students install the app from (shown on the admin site)
-  APP_URL: 'https://targetss.in/app/',
+  // Student app address (admin website is at https://admintargetss.in)
+  APP_URL: 'https://targetss.in/',
 
   SUPPORT_EMAIL: '',         // shown in the app's Account page
   SUPPORT_WHATSAPP: '',      // digits only, e.g. '919800000000'
