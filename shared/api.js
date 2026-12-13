@@ -150,6 +150,7 @@ async function makeLive() {
           .eq('user_id', user_id).gt('ends_at', new Date().toISOString()));
       },
       async attempts() { return must(await sb.from('attempts').select('user_id,mode,total,correct,time_s,created_at').order('created_at', { ascending: false }).limit(2000)); },
+      async setAdmin(user_id, on) { must(await sb.rpc('set_admin', { target: user_id, make_admin: !!on })); },
     },
   };
   return api;
@@ -343,6 +344,7 @@ async function makeDemo() {
         commit();
       },
       async attempts() { return delay(structuredClone(db().attempts)); },
+      async setAdmin(user_id, on) { const u = db().users.find((x) => x.id === user_id); if (u) { u.is_admin = !!on; commit(); } },
     },
   };
   return api;
