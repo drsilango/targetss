@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About TargetSS and pricing - TargetSS</title><meta name="description" content="About TargetSS and pricing for TargetSS, an online NEET SS (MCh GI Surgery) preparation service by Crossroads learning solutions.">
+<link rel="icon" href="../icons/icon-192.png"><link rel="stylesheet" href="legal.css"></head>
+<body><header><a href="../">Target<span>SS</span></a></header>
+<main><h1>About TargetSS and pricing</h1><p class="muted">TargetSS is operated by <b>Crossroads learning solutions</b>. Last updated 14 December 2026.</p>
+
+<div class="card"><p><b>TargetSS</b> is an online exam-preparation service for doctors preparing for the NEET SS examination for <b>MCh GI Surgery</b>. It is a product of <b>Crossroads learning solutions</b>, Chennai.</p>
+<p>Students use the TargetSS web app at <a href="https://targetss.in">targetss.in</a> (installable on Android and iPhone) to practise a GI surgery question bank with detailed explanations, take timed drills and NEET SS-pattern grand tests, and read high-yield notes.</p></div>
+<h2>What you get</h2>
+<ul><li>Topic-wise question bank: oesophagus, stomach, small bowel, colorectal, liver, biliary, pancreas and liver transplantation</li>
+<li>IDR (Identify, Decide, Remember) explanations for every question</li>
+<li>Timed drills (60 seconds a question) and NEET SS-pattern grand tests with +4 / -1 marking</li>
+<li>High-yield notes and a library of teaching tools and podcasts</li></ul>
+<h2>Plans and prices</h2>
+<p class="muted">All prices are in Indian Rupees and include applicable taxes. A free account includes sample questions, a mini test and free notes.</p>
+<table><thead><tr><th>Plan</th><th>Validity</th><th>Price</th></tr></thead><tbody id="plans"><tr><td colspan="3" class="muted">Loading current prices...</td></tr></tbody></table>
+<p style="margin-top:16px"><a class="btn" href="../">Create a free account</a></p>
+<nav class="legal"><a href="../">Open TargetSS</a><a href="about.html">About and pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds and cancellation</a><a href="delivery.html">Delivery</a><a href="contact.html">Contact</a></nav></main>
+<footer>&copy; 2026 Crossroads learning solutions | T2, 1301, CeebrosOne74, 174, Sathyadev Avenue, MRC Nagar, RA Puram, Chennai 600 048, Tamil Nadu, India | +91 94459 29523 | contactus@qbace.in</footer><script>
+fetch("https://iogbqkjursqsitzgpepk.supabase.co/rest/v1/plans?select=name,price_inr,duration_days,active,sort&active=eq.true&order=sort",{headers:{apikey:"sb_publishable_icIqdBm6UdjKVIU-RMzYeg_oq38usYU"}})
+.then(r=>r.json()).then(rows=>{const t=document.getElementById("plans");t.textContent="";rows.forEach(p=>{const tr=document.createElement("tr");
+[p.name,p.duration_days+" days","\u20B9"+Number(p.price_inr).toLocaleString("en-IN")].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});t.appendChild(tr)})})
+.catch(()=>{document.getElementById("plans").innerHTML='<tr><td colspan="3">Prices are shown in the app under "TargetSS Pro".</td></tr>'});
+</script></body></html>
