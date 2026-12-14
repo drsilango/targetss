@@ -79,7 +79,7 @@ function authView(mode = 'in') {
         ${mode === 'in' ? '<a href="#" id="forgot" class="small" style="text-align:center">Forgot password?</a>' : '<p class="tiny muted" style="margin:0;text-align:center">Free account includes sample questions, a mini test and free notes.</p>'}
       </form></div>
     <div class="feat"><div><b>IDR explanations</b>Identify, Decide, Remember</div><div><b>60-second drills</b>Train exam speed</div>
-      <div><b>NEET SS grand tests</b>Timed sections, +4 / -1</div><div><b>HPB-first</b>Written by a transplant surgeon</div></div></div>`;
+      <div><b>NEET SS grand tests</b>Timed sections, +4 / -1</div><div><b>HPB-first</b>Written by a transplant surgeon</div></div>${legalFooter()}</div>`;
   $$('[data-m]').forEach((b) => b.onclick = () => authView(b.dataset.m));
   wirePasswordChecks($('#af'), mode === 'up');
   $('#af').onsubmit = async (e) => {
@@ -142,6 +142,14 @@ function stats() {
 }
 
 const VIEWS = {};
+
+// Business and policy links (needed for Razorpay website approval)
+function legalFooter() {
+  const L = (f, t) => `<a href="legal/${f}" target="_blank" rel="noopener">${t}</a>`;
+  return `<div class="legal-foot">${L('about.html', 'About and pricing')} ${L('terms.html', 'Terms')} ${L('privacy.html', 'Privacy')}
+    ${L('refund.html', 'Refunds')} ${L('delivery.html', 'Delivery')} ${L('contact.html', 'Contact')}
+    <div>&copy; 2026 Crossroads learning solutions, Chennai</div></div>`;
+}
 
 VIEWS.home = () => {
   const st = stats();
@@ -544,7 +552,7 @@ VIEWS.account = () => {
       ${CONFIG.SUPPORT_EMAIL ? `<a class="item" href="mailto:${esc(CONFIG.SUPPORT_EMAIL)}"><div class="grow"><div class="t">Email support</div><div class="s">${esc(CONFIG.SUPPORT_EMAIL)}</div></div><span class="chev">&rsaquo;</span></a>` : ''}
     </div>
     <button class="btn danger block" id="so" style="margin-top:16px">Sign out</button>
-    <p class="tiny faint" style="text-align:center;margin-top:14px">TargetSS ${api.mode === 'demo' ? '| demo mode' : ''}</p>
+    ${legalFooter()}
   </div>${tabs('account')}`;
   installCard($('#installSlot'));
   $('#pf').onsubmit = async (e) => {

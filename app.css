@@ -122,3 +122,6 @@ body{background:#EEF3F2}
 .plan .price{font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
 .plan ul{margin:8px 0 12px;padding-left:1.1em;font-size:.86rem;color:var(--ink-2)}
 .empty-s{text-align:center;color:var(--ink-2);padding:30px 10px}
+
+.legal-foot{text-align:center;font-size:.76rem;color:var(--ink-3);padding:6px 16px 26px;line-height:1.9}
+.legal-foot a{color:var(--ink-2);margin:0 6px;text-decoration:underline}

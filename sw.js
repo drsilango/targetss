@@ -1,6 +1,6 @@
 // TargetSS service worker: the app shell works offline; data always comes fresh from the server.
 // Bump VERSION whenever you upload changed app files, so phones pick up the new version.
-const VERSION = 'tss-v3';
+const VERSION = 'tss-v4';
 const SHELL = [
   './', './index.html', './app.js', './app.css', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
