@@ -71,15 +71,24 @@ function authView(mode = 'in') {
         ${mode === 'up' ? `<label class="f">Full name<input name="full_name" required autocomplete="name"></label>
           <label class="f">Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>` : ''}
         <label class="f">Email<input name="email" type="email" required autocomplete="username"></label>
-        <label class="f">Password<input name="password" type="password" required minlength="6" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>
+        <label class="f">Password${mode === 'up' ? ' <span class="faint" style="font-weight:500">(at least 6 characters)</span>' : ''}<input name="password" type="password" required minlength="6" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}"></label>
+        ${mode === 'up' ? `<label class="f">Confirm password<input name="password2" type="password" required minlength="6" autocomplete="new-password"></label>
+          <div id="pwmsg" class="tiny" style="margin-top:-6px;min-height:1em"></div>` : ''}
+        <label class="check small"><input type="checkbox" id="showpw"> Show password</label>
         <button class="btn primary block">${mode === 'up' ? 'Create free account' : 'Sign in'}</button>
         ${mode === 'in' ? '<a href="#" id="forgot" class="small" style="text-align:center">Forgot password?</a>' : '<p class="tiny muted" style="margin:0;text-align:center">Free account includes sample questions, a mini test and free notes.</p>'}
       </form></div>
     <div class="feat"><div><b>IDR explanations</b>Identify, Decide, Remember</div><div><b>60-second drills</b>Train exam speed</div>
       <div><b>NEET SS grand tests</b>Timed sections, +4 / -1</div><div><b>HPB-first</b>Written by a transplant surgeon</div></div></div>`;
   $$('[data-m]').forEach((b) => b.onclick = () => authView(b.dataset.m));
+  wirePasswordChecks($('#af'), mode === 'up');
   $('#af').onsubmit = async (e) => {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+    if (mode === 'up') {
+      const problem = passwordProblem(f.password, f.password2);
+      if (problem) { toast(problem, 'err'); return; }
+      delete f.password2;
+    }
     const btn = e.target.querySelector('button.primary'); btn.disabled = true;
     try {
       if (mode === 'up') {
@@ -95,6 +104,26 @@ function authView(mode = 'in') {
     if (!email) return toast('Type your email first', 'err');
     try { await api.resetPassword(email); toast('Password reset link sent'); } catch (x) { err(x); }
   };
+}
+
+// Password checks for Create account: both entries must match and be at least 6 characters
+function passwordProblem(a, b) {
+  if (!a || a.length < 6) return 'Password must be at least 6 characters.';
+  if (a !== b) return 'The two passwords do not match.';
+  return '';
+}
+function wirePasswordChecks(form, up) {
+  const pw = form.querySelector('[name=password]'), pw2 = form.querySelector('[name=password2]'), msg = form.querySelector('#pwmsg');
+  const show = form.querySelector('#showpw');
+  if (show) show.onchange = () => [pw, pw2].forEach((i) => i && (i.type = show.checked ? 'text' : 'password'));
+  if (!up || !pw2) return;
+  const check = () => {
+    if (!pw2.value) { msg.textContent = ''; return; }
+    const ok = pw.value === pw2.value && pw.value.length >= 6;
+    msg.textContent = pw.value.length < 6 ? 'Password must be at least 6 characters.' : ok ? 'Passwords match.' : 'Passwords do not match.';
+    msg.className = 'tiny ' + (ok ? 'good' : 'bad');
+  };
+  pw.addEventListener('input', check); pw2.addEventListener('input', check);
 }
 
 // =====================================================================
